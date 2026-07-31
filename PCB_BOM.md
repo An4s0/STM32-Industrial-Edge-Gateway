@@ -3,22 +3,28 @@
 ## 1. Power Supply
 
 ### Power Input
-
 - DC Barrel Jack (5.5 × 2.1mm)
 
 ### Protection
-
 - 1A Fuse
 - TVS Diode: SMAJ15A
 - Reverse Polarity Protection: AO3407A
 
 ### Voltage Regulation
+- Buck Converter: LM2596S-5 (Input → 5V)
+- Inductor: 33µH
+- Schottky Diode: 1N5824
+- Input Capacitor: 680µF
+- Output Capacitor: 220µF
 
-- Buck Converter: MP2338GTL (Input → 5V)
 - LDO: TLV76733DRVR (5V → 3.3V)
+- Input Capacitor: 1µF
+- Output Capacitor: 1µF
 
-### Indicator
+### Power Filtering
+- Ferrite Beads: BLM18AG601SN1D ×3
 
+### Indicators
 - Power LED
 
 ---
@@ -26,33 +32,27 @@
 ## 2. STM32 MCU Core
 
 ### Microcontroller
-
 - STM32F407VGT6
 
 ### Clock
-
 - HSE Crystal: SMD3225 (8MHz)
-- Crystal Load Capacitors
+- 18pF Load Capacitors ×2
 
 ### Power Filtering
-
-- VDDA Ferrite Bead: BLM18AG601SN1D
-- Decoupling Capacitors:
-  - 100nF
-  - 1uF
+- 100nF Decoupling Capacitors
+- 1µF Decoupling Capacitors
+- 2.2µF Bulk Capacitors
+- VDDA Ferrite Bead
 
 ### Boot Configuration
-
 - BOOT0 Jumper
-- BOOT0 Pull-down Resistor
+- 10kΩ BOOT0 Pull-down Resistor
 
 ### Reset Circuit
-
-- Reset Button
-- Pull-up Resistor
+- Push Button
+- 10kΩ Pull-up Resistor
 
 ### SWD Debug Interface
-
 - SWD Header
   - 3.3V
   - SWDIO
@@ -60,78 +60,74 @@
   - NRST
   - GND
 
-- ST-Link V2 Programmer
-
 ---
 
 ## 3. Ethernet Interface
 
 ### Ethernet PHY
-
 - LAN8742A
 
 ### PHY Clock
-
-- 25MHz Crystal:
-  - Abracon ABM8G
-- Crystal Load Capacitors
+- 25MHz Crystal: Abracon ABM8G
+- 22pF Load Capacitors ×2
 
 ### Ethernet Connector
-
-- RJ45 with Integrated Magnetics:
+- RJ45 with Integrated Magnetics
   - HanRun HR911105A
 
 ### Protection
+- Ethernet TVS: SRV05-4
 
-- Ethernet TVS Protection:
-  - SRV05-4
-
-### Indicators
-
-- Ethernet Link LED
-- Ethernet Activity LED
+### Support Components
+- Bias / Configuration Resistors
+- Decoupling Capacitors
+- Ferrite Bead
 
 ---
 
 ## 4. RS485 / Modbus RTU
 
 ### Transceiver
-
 - MAX3485ESA
 
 ### Connector
-
 - 2-Pin Terminal Block
   - A
   - B
 
 ### Protection
-
-- RS485 TVS:
-  - SM712
+- RS485 TVS: SM712
 
 ### Bus Components
-
 - 120Ω Termination Resistor
-- Bias Resistors
+- Bias Resistors (680Ω)
 
 ### Indicator
-
 - Modbus LED
+
 ---
 
 ## 5. microSD Storage
 
 ### Connector
-
-- microSD Socket:
-  - Hirose DM3AT
+- Hirose DM3AT microSD Socket
 
 ### Support Components
-
 - Pull-up Resistors
-- Decoupling Capacitor
+- 100nF Decoupling Capacitor
 
 ### Indicator
-
 - SD Activity LED
+
+---
+
+## 6. Test & Programming
+
+### Debug Interface
+- SWD Header
+
+### Test Points
+- USART1
+- RS485
+- SPI1
+- Power Rails
