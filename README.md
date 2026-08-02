@@ -25,30 +25,6 @@ The system is designed to operate entirely within a local network without requir
 
 ---
 
-# System Architecture
-
-```text
-                  +----------------------+
-                  |   Air Quality Sensor |
-                  +----------+-----------+
-                             |
-                     Modbus RTU (RS485)
-                             |
-             Industrial Edge Gateway
-                             |
-        +--------------------+--------------------+
-        |                                         |
- Local Data Storage                    Embedded Web Dashboard
-        |                                         |
-        +--------------------+--------------------+
-                             |
-                     Ethernet Network
-                             |
-                    Web Browser Dashboard
-```
-
----
-
 # System Workflow
 
 1. Poll the environmental sensor at regular intervals.
