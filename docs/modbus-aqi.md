@@ -86,8 +86,8 @@ Where:
 | `35.5 - 55.4` | `101 - 150` | Unhealthy for Sensitive Groups | Orange (`#ff7e00`) |
 | `55.5 - 125.4` | `151 - 200` | Unhealthy | Red (`#ff0000`) |
 | `125.5 - 225.4` | `201 - 300` | Very Unhealthy | Purple (`#8f3f97`) |
-| `225.5 - 325.4` | `301 - 400` | Hazardous | Maroon (`#7e0023`) |
-| `325.5 - 500.4` | `401 - 500` | Hazardous | Maroon (`#7e0023`) |
+| `225.5 - 325.4` | `301 - 500` | Hazardous | Maroon (`#7e0023`) |
+| `325.5 and above` | `500` | Hazardous | Maroon (`#7e0023`) |
 
 ### PM10 Breakpoints
 
